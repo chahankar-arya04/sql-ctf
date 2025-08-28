@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Leaderboard</title>
+</head>
+<body>
+    <h2>🏆 Leaderboard</h2>
+
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>Username</th>
+            <th>Score</th>
+        </tr>
+        {% for row in rows %}
+        <tr>
+            <td>{{ row[0] }}</td>
+            <td>{{ row[1] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <p><a href="{{ url_for('dashboard') }}">⬅ Back to Dashboard</a></p>
+</body>
+</html>
+

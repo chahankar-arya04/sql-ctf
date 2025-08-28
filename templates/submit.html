@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Submit Flag</title>
+</head>
+<body>
+    <h2>Flag Submission</h2>
+
+    {% if message %}
+        <p style="color: {% if '✅' in message %}green{% else %}red{% endif %};">
+            {{ message }}
+        </p>
+    {% endif %}
+
+    <form action="/submit" method="post">
+        <label>Enter Flag:</label><br>
+        <input type="text" name="flag" required><br><br>
+        <button type="submit">Submit</button>
+    </form>
+
+    <p><a href="{{ url_for('dashboard') }}">⬅ Back to Dashboard</a></p>
+</body>
+</html>
