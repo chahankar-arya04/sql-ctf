@@ -30,7 +30,7 @@ python
 >>> app = create_app()
 >>> with app.app_context():
 ...     db.create_all()
-... 
+...
 >>> exit()
 
 
@@ -43,18 +43,17 @@ Access the app:
 Open a browser and go to http://127.0.0.1:5000
 
 Task / Challenge
-
-Login Page:
+Login Page
 
 Users must log in with username and password.
 
 The login page is intentionally vulnerable to SQL Injection.
 
-Dashboard:
+Dashboard
 
 After login, users reach the dashboard where they can submit flags.
 
-Flag Submission:
+Flag Submission
 
 Submit the correct flag:
 
@@ -63,7 +62,7 @@ FLAG{SQLI_SUCCESS}
 
 Correct submission updates your score.
 
-Leaderboard:
+Leaderboard
 
 Displays users ranked by score.
 
@@ -94,3 +93,40 @@ sql-ctf/
 ├── requirements.txt
 ├── run.py
 └── README.md
+
+Hints (Beginner-Friendly)
+
+SQL Injection Basics
+
+The login form is intentionally vulnerable.
+
+Think about how SQL queries work in the backend:
+
+SELECT * FROM users WHERE username='…' AND password='…'
+
+
+Try to manipulate the query using special characters like ' or --.
+
+Testing Input
+
+Start with simple payloads to see if the login behaves differently.
+
+For example, entering a single quote ' may cause an error or unexpected behavior.
+
+Bypassing Authentication
+
+Consider ways to log in without knowing the password.
+
+Look for ways to inject logic into the SQL query so it always returns true.
+
+Flag Submission
+
+Once you reach the dashboard, you will be asked to submit a flag.
+
+Pay attention to hints in the challenge text or HTML elements.
+
+Leaderboard
+
+Correctly submitted flags will increase your score and appear on the leaderboard.
+
+💡 Tip: Think like the backend database — if you can control the SQL query, you can manipulate the login. Start simple, test, and iterate.
